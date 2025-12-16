@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>依恋风格测试</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    .container {
+      width: 90%; /* 容器宽度适应屏幕 */
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      max-width: 600px; /* 限制最大宽度 */
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .question {
+      margin: 20px 0;
+    }
+    .question span {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .options {
+      margin-top: 10px;
+    }
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #results {
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>依恋风格测试</h1>
+    <div id="test-container">
+      <!-- 问题 1 -->
+      <div class="question" id="question-1">
+        <span>1. 我担心我会在亲密关系中被忽视。</span>
+        <div class="options">
+          <input type="radio" name="q1" value="1" id="q1-a"> 从不
+          <input type="radio" name="q1" value="2" id="q1-b"> 偶尔
+          <input type="radio" name="q1" value="3" id="q1-c"> 经常
+          <input type="radio" name="q1" value="4" id="q1-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 2 -->
+      <div class="question" id="question-2" style="display: none;">
+        <span>2. 我觉得自己总是需要别人来证明我值得被爱。</span>
+        <div class="options">
+          <input type="radio" name="q2" value="1" id="q2-a"> 从不
+          <input type="radio" name="q2" value="2" id="q2-b"> 偶尔
+          <input type="radio" name="q2" value="3" id="q2-c"> 经常
+          <input type="radio" name="q2" value="4" id="q2-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 3 -->
+      <div class="question" id="question-3" style="display: none;">
+        <span>3. 在亲密关系中，我经常感到被忽视或被冷落。</span>
+        <div class="options">
+          <input type="radio" name="q3" value="1" id="q3-a"> 从不
+          <input type="radio" name="q3" value="2" id="q3-b"> 偶尔
+          <input type="radio" name="q3" value="3" id="q3-c"> 经常
+          <input type="radio" name="q3" value="4" id="q3-d"> 总是
+        </div>
+      </div>
+
+     <!-- 问题 4 -->
+      <div class="question" id="question-4" style="display: none;">
+        <span>4. 我总是希望我的伴侣能给我更多的关注和情感支持。</span>
+        <div class="options">
+          <input type="radio" name="q4" value="1" id="q4-a"> 从不
+          <input type="radio" name="q4" value="2" id="q4-b"> 偶尔
+          <input type="radio" name="q4" value="3" id="q4-c"> 经常
+          <input type="radio" name="q4" value="4" id="q4-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 5 -->
+      <div class="question" id="question-5" style="display: none;">
+        <span>5. 我常常担心我的伴侣可能会离开我。</span>
+        <div class="options">
+          <input type="radio" name="q5" value="1" id="q5-a"> 从不
+          <input type="radio" name="q5" value="2" id="q5-b"> 偶尔
+          <input type="radio" name="q5" value="3" id="q5-c"> 经常
+          <input type="radio" name="q5" value="4" id="q5-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 6 -->
+      <div class="question" id="question-6" style="display: none;">
+        <span>6. 我觉得自己不需要太多依赖伴侣，通常自己能解决问题。</span>
+        <div class="options">
+          <input type="radio" name="q6" value="1" id="q6-a"> 从不
+          <input type="radio" name="q6" value="2" id="q6-b"> 偶尔
+          <input type="radio" name="q6" value="3" id="q6-c"> 经常
+          <input type="radio" name="q6" value="4" id="q6-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 7 -->
+      <div class="question" id="question-7" style="display: none;">
+        <span>7. 我希望我的伴侣能时刻和我在一起，陪伴我。</span>
+        <div class="options">
+          <input type="radio" name="q7" value="1" id="q7-a"> 从不
+          <input type="radio" name="q7" value="2" id="q7-b"> 偶尔
+          <input type="radio" name="q7" value="3" id="q7-c"> 经常
+          <input type="radio" name="q7" value="4" id="q7-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 8 -->
+      <div class="question" id="question-8" style="display: none;">
+        <span>8. 我觉得在亲密关系中我有很大的依赖感，常常需要对方的情感支持。</span>
+        <div class="options">
+          <input type="radio" name="q8" value="1" id="q8-a"> 从不
+          <input type="radio" name="q8" value="2" id="q8-b"> 偶尔
+          <input type="radio" name="q8" value="3" id="q8-c"> 经常
+          <input type="radio" name="q8" value="4" id="q8-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 9 -->
+      <div class="question" id="question-9" style="display: none;">
+        <span>9. 我害怕我的伴侣会离开我或忽视我。</span>
+        <div class="options">
+          <input type="radio" name="q9" value="1" id="q9-a"> 从不
+          <input type="radio" name="q9" value="2" id="q9-b"> 偶尔
+          <input type="radio" name="q9" value="3" id="q9-c"> 经常
+          <input type="radio" name="q9" value="4" id="q9-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 10 -->
+      <div class="question" id="question-10" style="display: none;">
+        <span>10. 我觉得自己应该保持情感上的独立，不喜欢依赖他人。</span>
+        <div class="options">
+          <input type="radio" name="q10" value="1" id="q10-a"> 从不
+          <input type="radio" name="q10" value="2" id="q10-b"> 偶尔
+          <input type="radio" name="q10" value="3" id="q10-c"> 经常
+          <input type="radio" name="q10" value="4" id="q10-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 11 -->
+      <div class="question" id="question-11" style="display: none;">
+        <span>11. 我会通过情感上的联系来确认自己在伴侣心中的地位。</span>
+        <div class="options">
+          <input type="radio" name="q11" value="1" id="q11-a"> 从不
+          <input type="radio" name="q11" value="2" id="q11-b"> 偶尔
+          <input type="radio" name="q11" value="3" id="q11-c"> 经常
+          <input type="radio" name="q11" value="4" id="q11-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 12 -->
+      <div class="question" id="question-12" style="display: none;">
+        <span>12. 我会避免太过依赖我的伴侣，保持一定的独立性。</span>
+        <div class="options">
+          <input type="radio" name="q12" value="1" id="q12-a"> 从不
+          <input type="radio" name="q12" value="2" id="q12-b"> 偶尔
+          <input type="radio" name="q12" value="3" id="q12-c"> 经常
+          <input type="radio" name="q12" value="4" id="q12-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 13 -->
+      <div class="question" id="question-13" style="display: none;">
+        <span>13. 我喜欢与伴侣分享我的情感需求，并期待他们的回应。</span>
+        <div class="options">
+          <input type="radio" name="q13" value="1" id="q13-a"> 从不
+          <input type="radio" name="q13" value="2" id="q13-b"> 偶尔
+          <input type="radio" name="q13" value="3" id="q13-c"> 经常
+          <input type="radio" name="q13" value="4" id="q13-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 14 -->
+      <div class="question" id="question-14" style="display: none;">
+        <span>14. 我觉得自己不太需要伴侣的情感支持，能独立应对生活中的问题。</span>
+        <div class="options">
+          <input type="radio" name="q14" value="1" id="q14-a"> 从不
+          <input type="radio" name="q14" value="2" id="q14-b"> 偶尔
+          <input type="radio" name="q14" value="3" id="q14-c"> 经常
+          <input type="radio" name="q14" value="4" id="q14-d"> 总是
+        </div>
+      </div>
+
+      <!-- 问题 15 -->
+      <div class="question" id="question-15" style="display: none;">
+        <span>15. 我会因伴侣对我的关注度不够而感到不安。</span>
+        <div class="options">
+          <input type="radio" name="q15" value="1" id="q15-a"> 从不
+          <input type="radio" name="q15" value="2" id="q15-b"> 偶尔
+          <input type="radio" name="q15" value="3" id="q15-c"> 经常
+          <input type="radio" name="q15" value="4" id="q15-d"> 总是
+        </div>
+      </div>
+
+      <button id="prevButton" onclick="prevQuestion()" style="display: none;">上一题</button>
+      <button id="nextButton" onclick="nextQuestion()">下一题</button>
+    </div>
+
+    <div id="results">
+      <h2>测试结果：</h2>
+      <p id="result-text"></p>
+    </div>
+  </div>
+
+  <script>
+    let currentQuestion = 1;
+    const totalQuestions = 15; // 总问题数
+    let score = 0; // 用于计算总分
+
+    function nextQuestion() {
+      const answer = document.querySelector(`input[name="q${currentQuestion}"]:checked`);
+      if (answer) {
+        // 累加分数
+        score += parseInt(answer.value); // 获取选中的答案值并加到总分
+        document.getElementById(`question-${currentQuestion}`).style.display = 'none'; // 隐藏当前问题
+        currentQuestion++; // 前往下一个问题
+        // 上一题逻辑
+    function prevQuestion() {
+      if (currentQuestion > 1) {
+         currentQuestion--; // 返回到上一题
+         updateQuestionDisplay(); // 更新显示
+      }
+}
+
+
+        if (currentQuestion <= totalQuestions) {
+          document.getElementById(`question-${currentQuestion}`).style.display = 'block'; // 显示下一个问题
+        } else {
+          displayResults(); // 显示结果
+        }
+      } else {
+        alert("请回答问题！"); // 提示用户选择答案
+      }
+    }
+
+    function displayResults() {
+      // 隐藏问题展示区域
+      document.getElementById('test-container').style.display = 'none';
+      // 显示结果部分
+      document.getElementById('results').style.display = 'block';
+
+      // 根据分数给出依恋风格的反馈
+      let resultText = "";
+      if (score <= 30) {
+        resultText = "你可能属于安全型依恋，能够平衡依赖和独立。";
+      } else if (score <= 45) {
+        resultText = "你可能偏向焦虑型依恋，可能会对亲密关系感到不安和依赖。";
+      } else {
+        resultText = "你可能偏向回避型依恋，倾向于避免情感上的依赖。";
+      }
+
+      document.getElementById('result-text').innerText = resultText;
+    }
+  </script>
+</body>
+</html>
